@@ -1,0 +1,24 @@
+{
+    "fileFormatVersion": "1.0.0",
+    "itemInfoEntries": {
+        "C0A6CDCE-288A-41D7-91A0-CE71BB54F5BB": {
+            "author": "com.apple.CoreML",
+            "description": "External Metadata Overlay",
+            "name": "Metadata.json",
+            "path": "com.apple.CoreML/Metadata.json"
+        },
+        "C48CF1EB-52B6-4FE9-94C9-FFBACBD34293": {
+            "author": "com.apple.CoreML",
+            "description": "CoreML Model Specification",
+            "name": "PublicFigs 5.mlmodel",
+            "path": "com.apple.CoreML/PublicFigs 5.mlmodel"
+        },
+        "E7135CB5-7AEE-4D6B-B2CB-4B58CC8A48A8": {
+            "author": "com.apple.CoreML",
+            "description": "External FeatureDescription Overlay",
+            "name": "FeatureDescriptions.json",
+            "path": "com.apple.CoreML/FeatureDescriptions.json"
+        }
+    },
+    "rootModelIdentifier": "C48CF1EB-52B6-4FE9-94C9-FFBACBD34293"
+}

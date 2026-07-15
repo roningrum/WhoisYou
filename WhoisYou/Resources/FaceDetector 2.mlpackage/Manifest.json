@@ -1,0 +1,24 @@
+{
+    "fileFormatVersion": "1.0.0",
+    "itemInfoEntries": {
+        "4C09E44F-32DB-4382-AE12-2798DA67DA84": {
+            "author": "com.apple.CoreML",
+            "description": "CoreML Model Specification",
+            "name": "FaceDetector 2.mlmodel",
+            "path": "com.apple.CoreML/FaceDetector 2.mlmodel"
+        },
+        "96FCF9A0-F745-4D0B-872D-FE2631334DEA": {
+            "author": "com.apple.CoreML",
+            "description": "External Metadata Overlay",
+            "name": "Metadata.json",
+            "path": "com.apple.CoreML/Metadata.json"
+        },
+        "ED6A03CA-1A11-4BD2-9FEB-9E5D7D9D049E": {
+            "author": "com.apple.CoreML",
+            "description": "External FeatureDescription Overlay",
+            "name": "FeatureDescriptions.json",
+            "path": "com.apple.CoreML/FeatureDescriptions.json"
+        }
+    },
+    "rootModelIdentifier": "4C09E44F-32DB-4382-AE12-2798DA67DA84"
+}
