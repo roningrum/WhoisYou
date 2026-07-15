@@ -94,42 +94,12 @@ struct ClassifyFaceView: View {
     // MARK: - Top Header
 
     private var topHeader: some View {
-        HStack {
-            Text("Raiyu")
-                .font(.system(size: 22, weight: .bold))
-                .foregroundColor(.white)
-
-            Spacer()
-
-            HStack(spacing: 12) {
-                Button {
-                } label: {
-                    Image(systemName: "bell")
-                        .font(.system(size: 18))
-                        .foregroundColor(.white.opacity(0.75))
-                }
-
-                Circle()
-                    .fill(
-                        LinearGradient(
-                            colors: [
-                                Color(red: 0.4, green: 0.2, blue: 0.7),
-                                Color(red: 0.6, green: 0.3, blue: 0.85),
-                            ],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
-                    .frame(width: 34, height: 34)
-                    .overlay(
-                        Image(systemName: "person.fill")
-                            .font(.system(size: 15))
-                            .foregroundColor(.white)
-                    )
-            }
-        }
-        .padding(.horizontal, 20)
-        .padding(.vertical, 16)
+        Text("Raiyu")
+            .font(.system(size: 22, weight: .bold))
+            .foregroundColor(.white)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 16)
     }
 
     // MARK: - Face Scanner

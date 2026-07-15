@@ -5,10 +5,12 @@
 //
 
 import SwiftUI
+import Photos
 
 struct FaceGenerateResultView: View {
 
     @Environment(AppRouter.self) private var router
+    @State private var savedToast = false
 
     var body: some View {
         ZStack {
@@ -136,13 +138,12 @@ struct FaceGenerateResultView: View {
 
     private var actionButtons: some View {
         VStack(spacing: 12) {
-            Button {
-                shareImage()
-            } label: {
+            // Save Image — full width, gradient
+            Button { saveImage() } label: {
                 HStack(spacing: 8) {
-                    Image(systemName: "square.and.arrow.up")
+                    Image(systemName: "arrow.down.to.line")
                         .font(.system(size: 15, weight: .semibold))
-                    Text("Share to Instagram")
+                    Text("Save Image")
                         .font(.system(size: 16, weight: .semibold))
                 }
                 .foregroundColor(.white)
@@ -150,8 +151,8 @@ struct FaceGenerateResultView: View {
                 .padding(.vertical, 16)
                 .background(
                     LinearGradient(
-                        colors: [Color(red: 0.88, green: 0.18, blue: 0.48),
-                                 Color(red: 0.95, green: 0.45, blue: 0.12)],
+                        colors: [Color(red: 0.5, green: 0.25, blue: 0.85),
+                                 Color(red: 0.85, green: 0.35, blue: 0.65)],
                         startPoint: .leading,
                         endPoint: .trailing
                     )
@@ -159,56 +160,63 @@ struct FaceGenerateResultView: View {
                 .clipShape(Capsule())
             }
 
-            HStack(spacing: 12) {
-                Button {
-                    saveImage()
-                } label: {
-                    HStack(spacing: 6) {
-                        Image(systemName: "arrow.down.to.line")
-                            .font(.system(size: 14))
-                        Text("Save Image")
-                            .font(.system(size: 14, weight: .medium))
-                    }
-                    .foregroundColor(.white.opacity(0.75))
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
-                    .background(Color.white.opacity(0.08))
-                    .clipShape(Capsule())
+            // Retake Scan
+            Button { router.popToRoot() } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: "arrow.counterclockwise")
+                        .font(.system(size: 14))
+                    Text("Retake Scan")
+                        .font(.system(size: 14, weight: .medium))
                 }
-
-                Button {
-                    router.popToRoot()
-                } label: {
-                    HStack(spacing: 6) {
-                        Image(systemName: "arrow.counterclockwise")
-                            .font(.system(size: 14))
-                        Text("Retake Scan")
-                            .font(.system(size: 14, weight: .medium))
-                    }
-                    .foregroundColor(.white.opacity(0.75))
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
-                    .background(Color.white.opacity(0.08))
-                    .clipShape(Capsule())
-                }
+                .foregroundColor(.white.opacity(0.72))
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 14)
+                .background(Color.white.opacity(0.08))
+                .clipShape(Capsule())
             }
         }
+        .overlay(alignment: .top) {
+            if savedToast {
+                toastBanner
+                    .offset(y: -52)
+                    .transition(.move(edge: .top).combined(with: .opacity))
+            }
+        }
+        .animation(.easeInOut(duration: 0.3), value: savedToast)
+    }
+
+    private var toastBanner: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "checkmark.circle.fill")
+                .foregroundColor(Color(red: 0.2, green: 0.85, blue: 0.5))
+            Text("Saved to Photos")
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundColor(.white)
+        }
+        .padding(.horizontal, 20)
+        .padding(.vertical, 12)
+        .background(.ultraThinMaterial, in: Capsule())
     }
 
     // MARK: - Actions
 
-    private func shareImage() {
-        guard let image = router.generatedUIImage else { return }
-        let controller = UIActivityViewController(activityItems: [image], applicationActivities: nil)
-        UIApplication.shared.connectedScenes
-            .compactMap { $0 as? UIWindowScene }
-            .first?.windows.first?.rootViewController?
-            .present(controller, animated: true)
-    }
-
     private func saveImage() {
         guard let image = router.generatedUIImage else { return }
-        UIImageWriteToSavedPhotosAlbum(image, nil, nil, nil)
+
+        PHPhotoLibrary.requestAuthorization(for: .addOnly) { status in
+            guard status == .authorized || status == .limited else { return }
+            PHPhotoLibrary.shared().performChanges({
+                PHAssetChangeRequest.creationRequestForAsset(from: image)
+            }) { success, _ in
+                guard success else { return }
+                DispatchQueue.main.async {
+                    savedToast = true
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
+                        savedToast = false
+                    }
+                }
+            }
+        }
     }
 }
 

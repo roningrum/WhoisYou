@@ -11,8 +11,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		AE51AB9330072A3900B8FB13 /* WhoisYou.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = WhoisYou.app; path = "/Users/training-03/Documents/SwiftProgramming/WhoisYou/build/Debug-iphoneos/WhoisYou.app"; sourceTree = "<absolute>"; };
 		AE51AC3130075EE600B8FB13 /* CLAUDE.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = CLAUDE.md; sourceTree = "<group>"; };
+		AE51AC41300772D900B8FB13 /* WhoisYou.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = WhoisYou.app; path = "/Users/training-03/Documents/SwiftProgramming/WhoisYou/build/Debug-iphoneos/WhoisYou.app"; sourceTree = "<absolute>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -64,7 +64,7 @@
 			packageProductDependencies = (
 			);
 			productName = WhoisYou;
-			productReference = AE51AB9330072A3900B8FB13 /* WhoisYou.app */;
+			productReference = AE51AC41300772D900B8FB13 /* WhoisYou.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -254,7 +254,8 @@
 				DEVELOPMENT_TEAM = 8FY5U669BQ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSCameraUsageDescription = "WhoisYou used camera for take selfie and picture";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Raiyu uses your camera to capture your face for celebrity matching.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "To save your generated Raiyu portrait.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -287,7 +288,8 @@
 				DEVELOPMENT_TEAM = 8FY5U669BQ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSCameraUsageDescription = "WhoisYou used camera for take selfie and picture";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Raiyu uses your camera to capture your face for celebrity matching.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "To save your generated Raiyu portrait.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

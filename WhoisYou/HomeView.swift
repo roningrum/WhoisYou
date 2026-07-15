@@ -14,21 +14,18 @@ struct HomeView: View {
     @State private var camera = StarCameraManager()
     @State private var selectedTab: TabItem = .scan
     @State private var showFeedback = false
+    @State private var showAbout    = false
 
     enum TabItem: String, CaseIterable {
-        case home = "HOME"
-        case history = "HISTORY"
-        case scan = "SCAN"
         case feedback = "FEEDBACK"
-        case profile = "PROFILE"
+        case scan     = "SCAN"
+        case about    = "ABOUT"
 
         var icon: String {
             switch self {
-            case .home:     return "house.fill"
-            case .history:  return "clock.fill"
-            case .scan:     return "camera.fill"
             case .feedback: return "bubble.left.fill"
-            case .profile:  return "person.fill"
+            case .scan:     return "camera.fill"
+            case .about:    return "info.circle.fill"
             }
         }
     }
@@ -52,9 +49,8 @@ struct HomeView: View {
         .onDisappear {
             camera.stop()
         }
-        .sheet(isPresented: $showFeedback) {
-            FeedbackView()
-        }
+        .sheet(isPresented: $showFeedback) { FeedbackView() }
+        .sheet(isPresented: $showAbout)    { AboutView() }
     }
 
     // MARK: - Top Navigation
@@ -174,53 +170,65 @@ struct HomeView: View {
 
     private var tabBar: some View {
         HStack(alignment: .bottom) {
-            ForEach(TabItem.allCases, id: \.self) { tab in
-                Spacer()
-                Button {
-                    selectedTab = tab
-                    if tab == .scan, camera.hasExactlyOneFace {
-                        router.capturedImage = camera.captureCurrentFrame()
-                        router.push(.classify)
-                    } else if tab == .feedback {
-                        showFeedback = true
-                    }
-                } label: {
-                    if tab == .scan {
-                        ZStack {
-                            Circle()
-                                .fill(
-                                    LinearGradient(
-                                        colors: [Color(red: 0.85, green: 0.35, blue: 0.65),
-                                                 Color(red: 0.65, green: 0.25, blue: 0.75)],
-                                        startPoint: .topLeading,
-                                        endPoint: .bottomTrailing
-                                    )
-                                )
-                                .frame(width: 58, height: 58)
-                                .shadow(color: Color.purple.opacity(0.5), radius: 10, y: 4)
-                                .opacity(camera.hasExactlyOneFace ? 1.0 : 0.35)
-                            Image(systemName: tab.icon)
-                                .font(.system(size: 24))
-                                .foregroundColor(.white)
-                        }
-                        .offset(y: -14)
-                        .animation(.easeInOut(duration: 0.2), value: camera.hasExactlyOneFace)
-                    } else {
-                        VStack(spacing: 4) {
-                            Image(systemName: tab.icon)
-                                .font(.system(size: 20))
-                            Text(tab.rawValue)
-                                .font(.system(size: 9, weight: .medium))
-                        }
-                        .foregroundColor(selectedTab == tab ? .white : .white.opacity(0.4))
-                    }
+            Spacer()
+
+            // FEEDBACK
+            sideTabButton(.feedback) { showFeedback = true }
+
+            Spacer()
+
+            // SCAN — centre elevated
+            Button {
+                guard camera.hasExactlyOneFace else { return }
+                router.capturedImage = camera.captureCurrentFrame()
+                router.push(.classify)
+            } label: {
+                ZStack {
+                    Circle()
+                        .fill(
+                            LinearGradient(
+                                colors: [Color(red: 0.85, green: 0.35, blue: 0.65),
+                                         Color(red: 0.65, green: 0.25, blue: 0.75)],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
+                        .frame(width: 58, height: 58)
+                        .shadow(color: Color.purple.opacity(0.5), radius: 10, y: 4)
+                        .opacity(camera.hasExactlyOneFace ? 1.0 : 0.35)
+                    Image(systemName: "camera.fill")
+                        .font(.system(size: 24))
+                        .foregroundColor(.white)
                 }
-                Spacer()
+                .offset(y: -14)
+                .animation(.easeInOut(duration: 0.2), value: camera.hasExactlyOneFace)
             }
+
+            Spacer()
+
+            // ABOUT
+            sideTabButton(.about) { showAbout = true }
+
+            Spacer()
         }
         .padding(.top, 10)
         .padding(.bottom, 20)
         .background(Color(white: 0.1))
+    }
+
+    private func sideTabButton(_ tab: TabItem, action: @escaping () -> Void) -> some View {
+        Button {
+            selectedTab = tab
+            action()
+        } label: {
+            VStack(spacing: 4) {
+                Image(systemName: tab.icon)
+                    .font(.system(size: 20))
+                Text(tab.rawValue)
+                    .font(.system(size: 9, weight: .medium))
+            }
+            .foregroundColor(selectedTab == tab ? .white : .white.opacity(0.4))
+        }
     }
 }
 
