@@ -13,6 +13,7 @@ struct HomeView: View {
     @Environment(AppRouter.self) private var router
     @State private var camera = StarCameraManager()
     @State private var selectedTab: TabItem = .scan
+    @State private var showFeedback = false
 
     enum TabItem: String, CaseIterable {
         case home = "HOME"
@@ -50,6 +51,9 @@ struct HomeView: View {
         }
         .onDisappear {
             camera.stop()
+        }
+        .sheet(isPresented: $showFeedback) {
+            FeedbackView()
         }
     }
 
@@ -177,6 +181,8 @@ struct HomeView: View {
                     if tab == .scan, camera.hasExactlyOneFace {
                         router.capturedImage = camera.captureCurrentFrame()
                         router.push(.classify)
+                    } else if tab == .feedback {
+                        showFeedback = true
                     }
                 } label: {
                     if tab == .scan {

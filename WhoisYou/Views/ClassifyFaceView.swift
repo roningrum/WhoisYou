@@ -68,11 +68,15 @@ struct ClassifyFaceView: View {
 
             router.croppedFaceImage = match.croppedFace
             let userFaceImage: Image? = match.croppedFace.map { Image(uiImage: $0) }
+            // Asset names always use underscores (e.g. "Hany_Budiarti")
+            // Normalize regardless of what the ML identifier returns
+            let assetName = match.artistIdentifier.replacingOccurrences(of: " ", with: "_")
+            let artistImage: Image? = UIImage(named: assetName).map { Image(uiImage: $0) }
 
             router.matchResult = MatchResult(
                 userImage: userFaceImage,
                 artistName: match.artistName,
-                artistImage: nil,
+                artistImage: artistImage,
                 matchPercentage: match.matchPercentage,
                 artistDescription: ""
             )

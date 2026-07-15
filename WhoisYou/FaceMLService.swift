@@ -13,8 +13,9 @@ import UIKit
 // MARK: - Result & Error Types
 
 struct ArtistMatch {
-    let artistName: String
-    let matchPercentage: Int       // 0–100
+    let artistName: String        // "Keanu Reeves" — display name
+    let artistIdentifier: String  // "Keanu_Reeves" — matches Assets.xcassets image name
+    let matchPercentage: Int      // 0–100
     let croppedFace: UIImage?
 }
 
@@ -52,10 +53,11 @@ final class FaceMLService {
         guard let cropCG = croppedFace?.cgImage ?? cgImage as CGImage? else {
             throw FaceMLError.classificationFailed
         }
-        let (name, confidence) = try await classifyArtist(from: cropCG)
+        let (name, identifier, confidence) = try await classifyArtist(from: cropCG)
 
         return ArtistMatch(
             artistName: name,
+            artistIdentifier: identifier,
             matchPercentage: Int(confidence * 100),
             croppedFace: croppedFace
         )
@@ -139,7 +141,7 @@ final class FaceMLService {
 
     // MARK: - Artist Classification
 
-    private func classifyArtist(from cgImage: CGImage) async throws -> (name: String, confidence: Float) {
+    private func classifyArtist(from cgImage: CGImage) async throws -> (name: String, identifier: String, confidence: Float) {
         guard let model = artistClassifierModel else {
             throw FaceMLError.modelNotLoaded
         }
@@ -153,9 +155,9 @@ final class FaceMLService {
                     continuation.resume(throwing: FaceMLError.classificationFailed)
                     return
                 }
-                // Artist names may use underscores: "Brad_Pitt" → "Brad Pitt"
-                let name = top.identifier.replacingOccurrences(of: "_", with: " ")
-                continuation.resume(returning: (name: name, confidence: top.confidence))
+                let identifier = top.identifier  // "Keanu_Reeves"
+                let name = identifier.replacingOccurrences(of: "_", with: " ")  // "Keanu Reeves"
+                continuation.resume(returning: (name: name, identifier: identifier, confidence: top.confidence))
             }
             request.imageCropAndScaleOption = .centerCrop
             #if targetEnvironment(simulator)
